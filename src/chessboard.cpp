@@ -295,7 +295,7 @@ void ChessBoard::setupUi()
     // 计算棋盘左上角顶点坐标
     QPointF pointF = QPointF(0.1, 0.05);
     m_boardTopLeftX = pointF.x() * SCREEN_WIDTH;
-    m_boardTopLeftX = pointF.y() * SCREEN_HEIGHT;
+    m_boardTopLeftY = pointF.y() * SCREEN_HEIGHT;
 
     QFont font = QFont("SimHei", 15);
     font.setBold(true);
