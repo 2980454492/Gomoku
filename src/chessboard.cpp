@@ -1,4 +1,4 @@
-﻿#include "chessboard.h"
+#include "chessboard.h"
 #include <qlabel.h>
 
 ChessBoard::ChessBoard(QWidget* parent)
@@ -297,7 +297,7 @@ void ChessBoard::setupUi()
     m_boardTopLeftX = pointF.x() * SCREEN_WIDTH;
     m_boardTopLeftY = pointF.y() * SCREEN_HEIGHT;
 
-    QFont font = QFont("SimHei", 15);
+    QFont font = QFont(GOMOKU_CHINESE_FONT, 15);
     font.setBold(true);
 
     // 设置悔棋按钮样式

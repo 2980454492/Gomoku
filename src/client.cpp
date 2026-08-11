@@ -12,7 +12,7 @@ Client::Client(QWidget* parent)
 bool Client::connectToServer(const QString& ip, int port)
 {
     m_socket->connectToHost(ip, port);
-    return m_socket->waitForConnected(3000); // µÈ´ı3ÃëÁ¬½Ó
+    return m_socket->waitForConnected(3000); // ç­‰å¾…3ç§’è¿æ¥
 }
 
 void Client::onOkButtonClicked()
@@ -35,10 +35,10 @@ void Client::setupUi()
 {
     QSize centralSize = QSize(SCREEN_WIDTH, SCREEN_HEIGHT);
     this->setFixedSize(centralSize);
-    QFont font = QFont("SimHei", 15);
+    QFont font = QFont(GOMOKU_CHINESE_FONT, 15);
     font.setBold(true);
 
-    // ÉèÖÃ¼ÓÈë·¿¼äµÄÊäÈëÈ·¶¨°´Å¥ÑùÊ½
+    // è®¾ç½®åŠ å…¥æˆ¿é—´çš„è¾“å…¥ç¡®å®šæŒ‰é’®æ ·å¼
     m_confirmConnectButton = new QPushButton(this);
     QRectF rectF = QRectF(0.45, 0.6, 0.2, 0.06);
     int x = rectF.left() * SCREEN_WIDTH;
@@ -46,10 +46,10 @@ void Client::setupUi()
     int width = rectF.width() * SCREEN_WIDTH;
     int height = rectF.height() * SCREEN_HEIGHT;
     m_confirmConnectButton->setGeometry(x, y, width, height);
-    m_confirmConnectButton->setText(QString(u8"È·¶¨"));
+    m_confirmConnectButton->setText(QString(u8"ç¡®å®š"));
     m_confirmConnectButton->setFont(font);
 
-    // ÉèÖÃ¼ÓÈë·¿¼äµÄ·şÎñÆ÷IPµØÖ·ÊäÈëÌáÊ¾±êÇ©ÑùÊ½
+    // è®¾ç½®åŠ å…¥æˆ¿é—´çš„æœåŠ¡å™¨IPåœ°å€è¾“å…¥æç¤ºæ ‡ç­¾æ ·å¼
     m_serverIPLabel = new QLabel(this);
     rectF = QRectF(0.2, 0.45, 0.3, 0.06);
     x = rectF.left() * SCREEN_WIDTH;
@@ -57,11 +57,11 @@ void Client::setupUi()
     width = rectF.width() * SCREEN_WIDTH;
     height = rectF.height() * SCREEN_HEIGHT;
     m_serverIPLabel->setGeometry(x, y, width, height);
-    m_serverIPLabel->setText(QString(u8"ÇëÊäÈë·şÎñÆ÷IPµØÖ·"));
+    m_serverIPLabel->setText(QString(u8"è¯·è¾“å…¥æœåŠ¡å™¨IPåœ°å€"));
     m_serverIPLabel->setFont(font);
     m_serverIPLabel->setAlignment(Qt::AlignCenter);
 
-    // ÉèÖÃ¼ÓÈë·¿¼ä·şÎñÆ÷IPµØÖ·ÊäÈë¿òÑùÊ½
+    // è®¾ç½®åŠ å…¥æˆ¿é—´æœåŠ¡å™¨IPåœ°å€è¾“å…¥æ¡†æ ·å¼
     m_serverIPEdit = new QLineEdit(this);
     rectF = QRectF(0.55, 0.45, 0.2, 0.06);
     x = rectF.left() * SCREEN_WIDTH;
@@ -71,7 +71,7 @@ void Client::setupUi()
     m_serverIPEdit->setGeometry(x, y, width, height);
     m_serverIPEdit->setFont(font);
 
-    // ÉèÖÃ¼ÓÈë·¿¼äµÄ·şÎñÆ÷IPµØÖ·ÊäÈëÌáÊ¾±êÇ©ÑùÊ½
+    // è®¾ç½®åŠ å…¥æˆ¿é—´çš„æœåŠ¡å™¨IPåœ°å€è¾“å…¥æç¤ºæ ‡ç­¾æ ·å¼
     m_connectionErrorLabel = new QLabel(this);
     rectF = QRectF(0.3, 0.8, 0.4, 0.04);
     x = rectF.left() * SCREEN_WIDTH;
@@ -79,7 +79,7 @@ void Client::setupUi()
     width = rectF.width() * SCREEN_WIDTH;
     height = rectF.height() * SCREEN_HEIGHT;
     m_connectionErrorLabel->setGeometry(x, y, width, height);
-    m_connectionErrorLabel->setText(QString(u8"¼ÓÈë·¿¼äÊ§°Ü£º·şÎñÆ÷IPµØÖ·²»´æÔÚ"));
+    m_connectionErrorLabel->setText(QString(u8"åŠ å…¥æˆ¿é—´å¤±è´¥ï¼šæœåŠ¡å™¨IPåœ°å€ä¸å­˜åœ¨"));
     m_connectionErrorLabel->setFont(font);
     m_connectionErrorLabel->setAlignment(Qt::AlignCenter);
     m_connectionErrorLabel->hide();

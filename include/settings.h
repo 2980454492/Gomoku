@@ -29,10 +29,10 @@ private:
 	void connectSignals();
 
 private:
-	QPushButton* m_localTwoPlayerButton;   // ±¾µØË«ÈË¶ÔÕ½µÄ¿ªÊ¼°´Å¥
-	QPushButton* m_onlineTwoPlayerButton;  // Áª»úË«ÈË¶ÔÕ½µÄ¿ªÊ¼°´Å¥
-	QPushButton* m_exitButton;             // ÍË³öÓÎÏ·°´Å¥
-	QPushButton* m_createRoomButton;       // ´´½¨·¿¼ä°´Å¥
-	QPushButton* m_joinRoomButton;         // ¼ÓÈë·¿¼ä°´Å¥
-	QPushButton* m_returnToMainButton;     // ·µ»ØÖ÷½çÃæ°´Å¥
+	QPushButton* m_localTwoPlayerButton;   // æœ¬åœ°åŒäººå¯¹æˆ˜çš„å¼€å§‹æŒ‰é’®
+	QPushButton* m_onlineTwoPlayerButton;  // è”æœºåŒäººå¯¹æˆ˜çš„å¼€å§‹æŒ‰é’®
+	QPushButton* m_exitButton;             // é€€å‡ºæ¸¸æˆæŒ‰é’®
+	QPushButton* m_createRoomButton;       // åˆ›å»ºæˆ¿é—´æŒ‰é’®
+	QPushButton* m_joinRoomButton;         // åŠ å…¥æˆ¿é—´æŒ‰é’®
+	QPushButton* m_returnToMainButton;     // è¿”å›ä¸»ç•Œé¢æŒ‰é’®
 };

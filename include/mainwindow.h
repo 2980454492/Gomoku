@@ -18,15 +18,15 @@ public:
 	MainWindow(QWidget* parent = nullptr);
 
 public slots:
-	// ÉèÖÃÖĞµÄµã»÷°´Å¥
+	// è®¾ç½®ä¸­çš„ç‚¹å‡»æŒ‰é’®
 	void onLocalTwoButtonClicked();
 	void onCreateRoomButtonClicked();
 	void onJoinRoomButtonClicked();
 	void onStopButtonClicked();
 
-	void onConnected(); // Áª»ú¶ÔÕ½Á¬½Ó³É¹¦
-	void onSendMove(int x, int y, Qt::GlobalColor color); // Áª»ú¶ÔÕ½·¢ËÍÂä×ÓĞÅÏ¢
-	void onSendRegret();  // Áª»ú¶ÔÕ½·¢ËÍºó»ÚĞÅÏ¢
+	void onConnected(); // è”æœºå¯¹æˆ˜è¿æ¥æˆåŠŸ
+	void onSendMove(int x, int y, Qt::GlobalColor color); // è”æœºå¯¹æˆ˜å‘é€è½å­ä¿¡æ¯
+	void onSendRegret();  // è”æœºå¯¹æˆ˜å‘é€åæ‚”ä¿¡æ¯
 
 private:
 	void setupUi();

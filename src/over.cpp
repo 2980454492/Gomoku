@@ -20,15 +20,15 @@ void Over::onGameOver(int res)
 	QString str = m_resultLabel->text();
 	if (gameResult == OverType::BlackWin)
 	{
-		str = QString(u8"ºÚÆåÊ¤Àû£¡");
+		str = QString(u8"é»‘æ£‹èƒœåˆ©ï¼");
 	}
 	else if (gameResult == OverType::WhiteWin)
 	{
-		str = QString(u8"°×ÆåÊ¤Àû£¡");
+		str = QString(u8"ç™½æ£‹èƒœåˆ©ï¼");
 	}
 	else if (gameResult == OverType::Draw)
 	{
-		str = QString(u8"Æ½¾Ö£¬ÕæÊÇ²»·Ö²®ÖÙ£¡");
+		str = QString(u8"å¹³å±€ï¼ŒçœŸæ˜¯ä¸åˆ†ä¼¯ä»²ï¼");
 	}
 	m_resultLabel->setText(str);
 
@@ -39,13 +39,13 @@ void Over::setupUi()
 {
 	QSize overSize(SCREEN_WIDTH / 3, SCREEN_HEIGHT / 3);
 	this->setFixedSize(overSize);
-	this->setModal(true); // Ä£Ì¬¶Ô»°¿ò£¬×èÖ¹ÆäËû´°¿Ú²Ù×÷
-	this->setWindowTitle(u8"ÓÎÏ·½áÊø");
+	this->setModal(true); // æ¨¡æ€å¯¹è¯æ¡†ï¼Œé˜»æ­¢å…¶ä»–çª—å£æ“ä½œ
+	this->setWindowTitle(u8"æ¸¸æˆç»“æŸ");
 
-	QFont font = QFont("SimHei", 15);
+	QFont font = QFont(GOMOKU_CHINESE_FONT, 15);
 	font.setBold(true);
 
-	// ÉèÖÃ½áÊø±êÇ©ÑùÊ½
+	// è®¾ç½®ç»“æŸæ ‡ç­¾æ ·å¼
 	m_resultLabel = new QLabel(this);
 	QRectF rectF(0.1, 0.2, 0.8, 0.3);
 	int x = rectF.left() * overSize.width();
@@ -56,7 +56,7 @@ void Over::setupUi()
 	m_resultLabel->setAlignment(Qt::AlignCenter);
 	m_resultLabel->setFont(font);
 
-	// ÉèÖÃ·µ»Ø°´Å¥ÑùÊ½
+	// è®¾ç½®è¿”å›žæŒ‰é’®æ ·å¼
 	m_returnButton = new QPushButton(this);
 	rectF = QRectF(0.4, 0.8, 0.2, 0.1);
 	x = rectF.left() * overSize.width();
@@ -64,7 +64,7 @@ void Over::setupUi()
 	width = rectF.width() * overSize.width();
 	height = rectF.height() * overSize.height();
 	m_returnButton->setGeometry(x, y, width, height);
-	m_returnButton->setText(QString(u8"·µ»Ø"));
+	m_returnButton->setText(QString(u8"è¿”å›ž"));
 	m_returnButton->setFont(font);
 }
 

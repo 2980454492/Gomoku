@@ -5,29 +5,39 @@
 #include <QLineEdit>
 #include <QColor>
 #include <QTimer>
+#include <QFont>
+
+// è·¨å¹³å°ä¸­æ–‡å­—ä½“ï¼šWindows ç”¨ SimHeiï¼ŒLinux/macOS ç”¨ Noto Sans CJK SC
+#ifdef _WIN32
+#define GOMOKU_CHINESE_FONT "SimHei"
+#elif defined(__APPLE__)
+#define GOMOKU_CHINESE_FONT "PingFang SC"
+#else
+#define GOMOKU_CHINESE_FONT "Noto Sans CJK SC"
+#endif
 
 namespace GomokuConfig
 {
-	constexpr int SCREEN_WIDTH = 1200; // ÓÎÏ·½çÃæ¿í¶È
-	constexpr int SCREEN_HEIGHT = 900; // ÓÎÏ·½çÃæ¸ß¶È
+	constexpr int SCREEN_WIDTH = 1200; // æ¸¸æˆç•Œé¢å®½åº¦
+	constexpr int SCREEN_HEIGHT = 900; // æ¸¸æˆç•Œé¢é«˜åº¦
 
-	constexpr int GRID_COUNT = 15;   // ÆåÅÌÒ»ĞĞµÄ×î¶àµÄÆå×ÓÊıÁ¿
+	constexpr int GRID_COUNT = 15;   // æ£‹ç›˜ä¸€è¡Œçš„æœ€å¤šçš„æ£‹å­æ•°é‡
 }
 using namespace GomokuConfig;
 
-// ÓÎÏ·½áÊøµÄÖÖÀà
+// æ¸¸æˆç»“æŸçš„ç§ç±»
 enum OverType
 {
-	NotWin = 0,                       // ÓÎÏ·ÉĞÎ´½áÊø
-	Draw,                             // Æ½¾Ö
-	BlackWin=Qt::GlobalColor::black,  // ºÚÆå»ñÊ¤
-	WhiteWin=Qt::GlobalColor::white   // °×Æå»ñÊ¤
+	NotWin = 0,                       // æ¸¸æˆå°šæœªç»“æŸ
+	Draw,                             // å¹³å±€
+	BlackWin=Qt::GlobalColor::black,  // é»‘æ£‹è·èƒœ
+	WhiteWin=Qt::GlobalColor::white   // ç™½æ£‹è·èƒœ
 };
 
-// ÓÎÏ·µÄÉèÖÃÖÖÀà
+// æ¸¸æˆçš„è®¾ç½®ç§ç±»
 enum class SettingsType
 {
-	LocalTwoGame,         // ±¾µØË«ÈËÓÎÏ·
-	OnlineTwoServerGame,  // Áª»úË«ÈËÓÎÏ··şÎñÆ÷¶Ë
-	OnlineTwoClientGame   // Áª»úË«ÈËÓÎÏ·¿Í»§¶Ë
+	LocalTwoGame,         // æœ¬åœ°åŒäººæ¸¸æˆ
+	OnlineTwoServerGame,  // è”æœºåŒäººæ¸¸æˆæœåŠ¡å™¨ç«¯
+	OnlineTwoClientGame   // è”æœºåŒäººæ¸¸æˆå®¢æˆ·ç«¯
 };

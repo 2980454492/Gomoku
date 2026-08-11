@@ -9,17 +9,17 @@ class Server : public Online
     Q_OBJECT
 public:
     explicit Server(QWidget* parent = nullptr);
-    bool start(int port = 12345); // Æô¶¯·şÎñÆ÷£¬¼àÌı¶Ë¿Ú
+    bool start(int port = 12345); // å¯åŠ¨æœåŠ¡å™¨ï¼Œç›‘å¬ç«¯å£
 
 private slots:
-    void onNewConnection(); // ĞÂ¿Í»§¶ËÁ¬½Ó
+    void onNewConnection(); // æ–°å®¢æˆ·ç«¯è¿æ¥
 
 private:
     void setupUi();
-    QStringList getLocalIPs();  //»ñÈ¡±¾»ú·Ç»Ø»·IPv4µØÖ·
+    QStringList getLocalIPs();  //è·å–æœ¬æœºéå›ç¯IPv4åœ°å€
 
 private:
     QTcpServer* m_server;
-    QLabel* m_serverWaitingLabel;    // ·şÎñÆ÷µÈ´ıÁ¬½Ó±êÇ©
-    QLabel* m_ipLabel;   // ·şÎñÆ÷µÄIPµØÖ·±êÇ©
+    QLabel* m_serverWaitingLabel;    // æœåŠ¡å™¨ç­‰å¾…è¿æ¥æ ‡ç­¾
+    QLabel* m_ipLabel;   // æœåŠ¡å™¨çš„IPåœ°å€æ ‡ç­¾
 };

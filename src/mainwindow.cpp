@@ -45,12 +45,12 @@ void MainWindow::onStopButtonClicked()
 	m_chessBoard->hide();
 	m_settings->show();
 
-	// ·şÎñÆ÷¶Ë
+	// æœåŠ¡å™¨ç«¯
 	if (m_chessBoard->getSettingsType() == SettingsType::OnlineTwoServerGame)
 	{
 		m_server->sendDisconnect();
 	}
-	// ¿Í»§¶Ë
+	// å®¢æˆ·ç«¯
 	else if (m_chessBoard->getSettingsType() == SettingsType::OnlineTwoClientGame)
 	{
 		m_client->sendDisconnect();
@@ -66,12 +66,12 @@ void MainWindow::onConnected()
 
 void MainWindow::onSendMove(int x, int y, Qt::GlobalColor color)
 {
-	// ·şÎñÆ÷¶Ë
+	// æœåŠ¡å™¨ç«¯
 	if (m_chessBoard->getSettingsType() == SettingsType::OnlineTwoServerGame)
 	{
 		m_server->sendMove(x, y, color);
 	}
-	// ¿Í»§¶Ë
+	// å®¢æˆ·ç«¯
 	else if (m_chessBoard->getSettingsType() == SettingsType::OnlineTwoClientGame)
 	{
 		m_client->sendMove(x, y, color);
@@ -80,12 +80,12 @@ void MainWindow::onSendMove(int x, int y, Qt::GlobalColor color)
 
 void MainWindow::onSendRegret()
 {
-	// ·şÎñÆ÷¶Ë
+	// æœåŠ¡å™¨ç«¯
 	if (m_chessBoard->getSettingsType() == SettingsType::OnlineTwoServerGame)
 	{
 		m_server->sendRegret();
 	}
-	// ¿Í»§¶Ë
+	// å®¢æˆ·ç«¯
 	else if (m_chessBoard->getSettingsType() == SettingsType::OnlineTwoClientGame)
 	{
 		m_client->sendRegret();

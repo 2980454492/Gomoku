@@ -7,18 +7,18 @@ class Client : public Online
     Q_OBJECT
 public:
     explicit Client(QWidget* parent = nullptr);
-    bool connectToServer(const QString& ip, int port = 12345); // Á¬½Ó·şÎñÆ÷
+    bool connectToServer(const QString& ip, int port = 12345); // è¿æ¥æœåŠ¡å™¨
 
 public slots:
-    void onOkButtonClicked();  // µã»÷È·¶¨°´Å¥
+    void onOkButtonClicked();  // ç‚¹å‡»ç¡®å®šæŒ‰é’®
 
 private:
     void setupUi();
     void connectSignals();
 
 private:
-    QLabel* m_serverIPLabel;              // ·şÎñÆ÷IPµØÖ·µÄÌáÊ¾±êÇ©
-    QLineEdit* m_serverIPEdit;            // ·şÎñÆ÷IPµØÖ·µÄÊäÈë¿ò
-    QPushButton* m_confirmConnectButton;  // ¼ÓÈë·¿¼äµÄÊäÈëÈ·¶¨°´Å¥
-    QLabel* m_connectionErrorLabel;       // Á¬½Ó·şÎñÆ÷Ê§°Ü±êÇ©
+    QLabel* m_serverIPLabel;              // æœåŠ¡å™¨IPåœ°å€çš„æç¤ºæ ‡ç­¾
+    QLineEdit* m_serverIPEdit;            // æœåŠ¡å™¨IPåœ°å€çš„è¾“å…¥æ¡†
+    QPushButton* m_confirmConnectButton;  // åŠ å…¥æˆ¿é—´çš„è¾“å…¥ç¡®å®šæŒ‰é’®
+    QLabel* m_connectionErrorLabel;       // è¿æ¥æœåŠ¡å™¨å¤±è´¥æ ‡ç­¾
 };

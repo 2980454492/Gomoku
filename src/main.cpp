@@ -1,4 +1,4 @@
-﻿#include "mainwindow.h"
+#include "mainwindow.h"
 #include <qapplication.h>
 #include <qtextcodec.h>
 

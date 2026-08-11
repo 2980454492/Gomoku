@@ -4,7 +4,7 @@ Online::Online(QWidget* parent)
     : QWidget(parent)
     , m_socket(new QTcpSocket(this))
 {
-    // ÉèÖÃ·µ»Ø°´Å¥ÑùÊ½
+    // è®¾ç½®è¿”å›žæŒ‰é’®æ ·å¼
     m_returnButton = new QPushButton(this);
     QRectF rectF = QRectF(0.7, 0.7, 0.16, 0.06);
     int x = rectF.left() * SCREEN_WIDTH;
@@ -12,8 +12,8 @@ Online::Online(QWidget* parent)
     int width = rectF.width() * SCREEN_WIDTH;
     int height = rectF.height() * SCREEN_HEIGHT;
     m_returnButton->setGeometry(x, y, width, height);
-    m_returnButton->setText(QString(u8"·µ»Ø"));
-    QFont font = QFont("SimHei", 15);
+    m_returnButton->setText(QString(u8"è¿”å›ž"));
+    QFont font = QFont(GOMOKU_CHINESE_FONT, 15);
     font.setBold(true);
     m_returnButton->setFont(font);
 
@@ -55,11 +55,11 @@ void Online::onReadyRead()
     QJsonDocument doc = QJsonDocument::fromJson(data, &error);
     if (error.error != QJsonParseError::NoError)
     {
-        qDebug() << u8"Êý¾Ý½âÎöÊ§°Ü£º" << error.errorString();
+        qDebug() << u8"æ•°æ®è§£æžå¤±è´¥ï¼š" << error.errorString();
         return;
     }
 
-    qDebug() << u8"ÊÕµ½Êý¾Ý\n";
+    qDebug() << u8"æ”¶åˆ°æ•°æ®\n";
     QJsonObject obj = doc.object();
     QString type = obj["type"].toString();
     if (type == "move")
@@ -68,11 +68,11 @@ void Online::onReadyRead()
         int y = obj["y"].toInt();
         QString colorStr = obj["color"].toString();
         Qt::GlobalColor color = (colorStr == "black") ? Qt::black : Qt::white;
-        emit recvMove(x, y, color); // ×ª·¢Âä×ÓÐÅºÅ¸øÆåÅÌ
+        emit recvMove(x, y, color); // è½¬å‘è½å­ä¿¡å·ç»™æ£‹ç›˜
     }
     else if (type == "regret")
     {
-        emit recvRegret(); // ×ª·¢»ÚÆåÐÅºÅ
+        emit recvRegret(); // è½¬å‘æ‚”æ£‹ä¿¡å·
     }
 }
 
@@ -89,11 +89,11 @@ void Online::onReturnButtonClicked()
 
 void Online::sendData(const QJsonObject& obj)
 {
-    // ²»ÊÇ´¦ÓÚÁ¬½Ó×´Ì¬
+    // ä¸æ˜¯å¤„äºŽè¿žæŽ¥çŠ¶æ€
     if (m_socket->state() != QTcpSocket::ConnectedState)
         return;
-    // Json¶ÔÏó×ª»»Îª×Ö½ÚÊý×é
+    // Jsonå¯¹è±¡è½¬æ¢ä¸ºå­—èŠ‚æ•°ç»„
     QByteArray data = QJsonDocument(obj).toJson();
-    // ·¢ËÍ×Ö½ÚÊý¾Ý
+    // å‘é€å­—èŠ‚æ•°æ®
     m_socket->write(data);
 }

@@ -6,7 +6,7 @@
 #include <QJsonDocument>
 #include <QJsonParseError>
 
-#include <qDebug>
+#include <QDebug>
 
 class Online : public QWidget
 {
@@ -14,27 +14,27 @@ class Online : public QWidget
 public:
     explicit Online(QWidget* parent = nullptr);
 
-    // ·¢ËÍÏûÏ¢½Ó¿Ú
-    void sendMove(int x, int y, Qt::GlobalColor color); // ·¢ËÍÂä×ÓÏûÏ¢
-    void sendRegret(); // ·¢ËÍ»ÚÆåÏûÏ¢
-    void sendDisconnect();   // ·¢ËÍ¶Ï¿ªÁ¬½ÓÏûÏ¢
+    // å‘é€æ¶ˆæ¯æ¥å£
+    void sendMove(int x, int y, Qt::GlobalColor color); // å‘é€è½å­æ¶ˆæ¯
+    void sendRegret(); // å‘é€æ‚”æ£‹æ¶ˆæ¯
+    void sendDisconnect();   // å‘é€æ–­å¼€è¿æ¥æ¶ˆæ¯
 
 signals:
-    void connected();       // Á¬½Ó³É¹¦ĞÅºÅ
-    void recvMove(int x, int y, Qt::GlobalColor color); // ÊÕµ½Âä×ÓÏûÏ¢
-    void recvRegret();      // ÊÕµ½»ÚÆåÏûÏ¢
-    void recvDisconnect();  // ÊÕµ½¶Ï¿ªÁ¬½ÓÏûÏ¢
+    void connected();       // è¿æ¥æˆåŠŸä¿¡å·
+    void recvMove(int x, int y, Qt::GlobalColor color); // æ”¶åˆ°è½å­æ¶ˆæ¯
+    void recvRegret();      // æ”¶åˆ°æ‚”æ£‹æ¶ˆæ¯
+    void recvDisconnect();  // æ”¶åˆ°æ–­å¼€è¿æ¥æ¶ˆæ¯
     void returnButtonClicked();
 
 public slots:
-    void onReadyRead();     // ÊÕµ½¿Í»§¶ËÊı¾İ
-    void onDisconnect();    // ¶Ï¿ªÁ¬½Ó
+    void onReadyRead();     // æ”¶åˆ°å®¢æˆ·ç«¯æ•°æ®
+    void onDisconnect();    // æ–­å¼€è¿æ¥
     void onReturnButtonClicked();
 
 private:
-    void sendData(const QJsonObject& obj); // Í¨ÓÃ·¢ËÍº¯Êı
+    void sendData(const QJsonObject& obj); // é€šç”¨å‘é€å‡½æ•°
 
 protected:
-    QTcpSocket* m_socket; // ´æ´¢Á¬½ÓµÄ¿Í»§¶Ësocket
+    QTcpSocket* m_socket; // å­˜å‚¨è¿æ¥çš„å®¢æˆ·ç«¯socket
     QPushButton* m_returnButton;
 };

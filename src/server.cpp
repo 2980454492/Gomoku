@@ -15,20 +15,20 @@ bool Server::start(int port)
     }
     connect(m_server, &QTcpServer::newConnection, this, &Server::onNewConnection);
 
-    // »ñÈ¡IPµØÖ·×Ö·û´®
+    // è·å–IPåœ°å€å­—ç¬¦ä¸²
     QStringList ipList = getLocalIPs();
     QString ip = ipList.join("\n");
-    m_ipLabel->setText(QString(u8"·şÎñÆ÷IPµØÖ·£º\n") + ip);
+    m_ipLabel->setText(QString(u8"æœåŠ¡å™¨IPåœ°å€ï¼š\n") + ip);
     
     return true;
 }
 
 void Server::onNewConnection()
 {
-    // ½¨Á¢TCPÁ¬½Ó
+    // å»ºç«‹TCPè¿æ¥
     m_socket = m_server->nextPendingConnection();
 
-    // Í£Ö¹·şÎñÆ÷¼àÌı£¬²»ÔÙ½ÓÊÕĞÂµÄÁ¬½Ó
+    // åœæ­¢æœåŠ¡å™¨ç›‘å¬ï¼Œä¸å†æ¥æ”¶æ–°çš„è¿æ¥
     m_server->close();
 
     connect(m_socket, &QTcpSocket::readyRead, this, &Server::onReadyRead);
@@ -41,10 +41,10 @@ void Server::setupUi()
 {
     QSize centralSize = QSize(SCREEN_WIDTH, SCREEN_HEIGHT);
     this->setFixedSize(centralSize);
-    QFont font = QFont("SimHei", 15);
+    QFont font = QFont(GOMOKU_CHINESE_FONT, 15);
     font.setBold(true);
 
-    // ÉèÖÃ·şÎñÆ÷µÈ´ıÁ¬½Ó±êÇ©ÑùÊ½
+    // è®¾ç½®æœåŠ¡å™¨ç­‰å¾…è¿æ¥æ ‡ç­¾æ ·å¼
     m_serverWaitingLabel = new QLabel(this);
     QRectF rectF = QRectF(0.35, 0.4, 0.3, 0.04);
     int x = rectF.left() * SCREEN_WIDTH;
@@ -52,10 +52,10 @@ void Server::setupUi()
     int width = rectF.width() * SCREEN_WIDTH;
     int height = rectF.height() * SCREEN_HEIGHT;
     m_serverWaitingLabel->setGeometry(x, y, width, height);
-    m_serverWaitingLabel->setText(QString(u8"µÈ´ıÆäËûÍæ¼Ò¼ÓÈë·¿¼ä......"));
+    m_serverWaitingLabel->setText(QString(u8"ç­‰å¾…å…¶ä»–ç©å®¶åŠ å…¥æˆ¿é—´......"));
     m_serverWaitingLabel->setFont(font);
 
-    // ÉèÖÃ·şÎñÆ÷IPµØÖ·±êÇ©ÑùÊ½
+    // è®¾ç½®æœåŠ¡å™¨IPåœ°å€æ ‡ç­¾æ ·å¼
     m_ipLabel = new QLabel(this);
     rectF = QRectF(0.35, 0.45, 0.3, 0.16);
     x = rectF.left() * SCREEN_WIDTH;
@@ -63,7 +63,7 @@ void Server::setupUi()
     width = rectF.width() * SCREEN_WIDTH;
     height = rectF.height() * SCREEN_HEIGHT;
     m_ipLabel->setGeometry(x, y, width, height);
-    m_ipLabel->setText(QString(u8"·şÎñÆ÷IPµØÖ·£º\n"));
+    m_ipLabel->setText(QString(u8"æœåŠ¡å™¨IPåœ°å€ï¼š\n"));
     m_ipLabel->setFont(font);
 }
 
@@ -72,7 +72,7 @@ QStringList Server::getLocalIPs()
     QStringList ips;
     QHostInfo hostInfo = QHostInfo::fromName(QHostInfo::localHostName());
     foreach(const QHostAddress & addr, hostInfo.addresses()) {
-        // ÅÅ³ı»Ø»·µØÖ·ºÍIPv6µØÖ·
+        // æ’é™¤å›ç¯åœ°å€å’ŒIPv6åœ°å€
         if (addr.protocol() == QAbstractSocket::IPv4Protocol
             && !addr.isLoopback()) {
             ips << addr.toString();
