@@ -70,12 +70,18 @@ void Server::setupUi()
 QStringList Server::getLocalIPs()
 {
     QStringList ips;
-    QHostInfo hostInfo = QHostInfo::fromName(QHostInfo::localHostName());
-    foreach(const QHostAddress & addr, hostInfo.addresses()) {
-        // 排除回环地址和IPv6地址
-        if (addr.protocol() == QAbstractSocket::IPv4Protocol
-            && !addr.isLoopback()) {
-            ips << addr.toString();
+    const QList<QNetworkInterface> interfaces = QNetworkInterface::allInterfaces();
+    for (const QNetworkInterface& iface : interfaces) {
+        // 跳过未启用的和回环接口
+        if (!(iface.flags() & QNetworkInterface::IsUp)) continue;
+        if (iface.flags() & QNetworkInterface::IsLoopBack) continue;
+
+        const QList<QNetworkAddressEntry> entries = iface.addressEntries();
+        for (const QNetworkAddressEntry& entry : entries) {
+            const QHostAddress& addr = entry.ip();
+            if (addr.protocol() == QAbstractSocket::IPv4Protocol && !addr.isLoopback()) {
+                ips << addr.toString();
+            }
         }
     }
     return ips;

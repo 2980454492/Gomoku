@@ -2,7 +2,7 @@
 
 #include "online.h"
 #include <QTcpServer>
-#include <QHostInfo>
+#include <QNetworkInterface>
 
 class Server : public Online
 {
